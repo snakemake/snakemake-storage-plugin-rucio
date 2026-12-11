@@ -6,13 +6,12 @@ checks and tests, and the commit conventions.
 ## Setup
 
 - Install the Python dependencies with `poetry install --extras dev`. Don't
-  install packages with `pip` or `conda`. If a tool is missing, say so instead
-  of installing it.
+  install packages with `pip` or `conda`.
 - The tests need the XRootD command-line client (`xrdcp`, `xrdfs`): Rucio uses it
   to download from the demo deployment's storage. It comes from the system
   package manager (`xrootd-client`) or conda-forge (`xrootd`). `gfal2` and
   `voms` are only needed for the README examples and for real storage, not for
-  the tests.
+  the tests. If a tool is missing, say so instead of installing it.
 
 ## Testing
 
