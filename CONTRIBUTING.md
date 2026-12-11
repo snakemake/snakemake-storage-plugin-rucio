@@ -1,17 +1,20 @@
 # Development installation
 
 While Rucio can be installed from PyPI, most practical use cases require
-the [gfal2-python](https://pypi.org/project/gfal2-python/) package to access
-the storage elements and the [voms](https://github.com/italiangrid/voms) package to
-generate X509 proxy certificates for authentication with the storage elements.
+the [gfal2-python](https://pypi.org/project/gfal2-python/) or xrootd-client
+package to access the storage elements and the [voms](https://github.com/italiangrid/voms) package to generate X509 proxy certificates for authentication with the storage elements.
 
 An easy way to install all required software is to run
 ```bash
-conda create -n snakemake-storage-plugin-rucio-dev -c conda-forge python-gfal2 voms poetry
+conda create -n snakemake-storage-plugin-rucio-dev -c conda-forge xrootd python-gfal2 voms poetry
 conda activate snakemake-storage-plugin-rucio-dev
 poetry install --extras dev
 pre-commit install
 ```
+
+Alternatively, you can install xrootd-client, gfal2 and voms from your system package manager, and install the Python dependencies with `poetry install --extras dev`. Only
+xrootd-client is required for running the tests against the Rucio demo deployment
+used in CI, gfal2 is required for running the examples from the README.
 
 Using poetry inside a conda environment may not work as expected as poetry
 may overwrite the packages installed by conda, but the snakemake plugins use
@@ -37,6 +40,12 @@ environmental variable is defined, tests that require connecting to a Rucio serv
 will be skipped. The configuration file needs to contain information from the
 [client](https://rucio.github.io/documentation/operator/configuration_parameters#client_config)
 section. At least `rucio_host`, `auth_host`, `account`, and `auth_type` are required.
+
+> [!WARNING]
+> Most tests need a Rucio server. Without `RUCIO_CONFIG` they are skipped,
+> so a passing test run does not show that your changes work. Check the number
+> of skipped tests in the pytest summary, or run `pytest -rs` to see which
+> tests were skipped and why.
 
 The tests have been parametrized with default parameters matching the
 [Rucio demo deployment](https://rucio.cern.ch/documentation/operator/setting_up_demo#using-the-environment-including-storage)
