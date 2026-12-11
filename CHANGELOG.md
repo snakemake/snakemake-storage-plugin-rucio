@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.6.1](https://github.com/snakemake/snakemake-storage-plugin-rucio/compare/v0.6.0...v0.6.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* cast CLI setting strings back to the Rucio client's types ([#22](https://github.com/snakemake/snakemake-storage-plugin-rucio/issues/22)) ([f41ad7a](https://github.com/snakemake/snakemake-storage-plugin-rucio/commit/f41ad7a1b4304f948661573b37be051512cffda5))
+* interpret Rucio updated_at as UTC when building the inventory ([#24](https://github.com/snakemake/snakemake-storage-plugin-rucio/issues/24)) ([541310b](https://github.com/snakemake/snakemake-storage-plugin-rucio/commit/541310b6b4d86ac0c4637797f8ed9e14c809cf2a))
+* make cache_scope=False work for files that have not yet been uploaded ([#8](https://github.com/snakemake/snakemake-storage-plugin-rucio/issues/8)) ([cd1e556](https://github.com/snakemake/snakemake-storage-plugin-rucio/commit/cd1e55628a5de2849040e793bf49e1d376872117))
+
+
+### Documentation
+
+* add agent instructions and document the XRootD test dependency ([#25](https://github.com/snakemake/snakemake-storage-plugin-rucio/issues/25)) ([611bfaa](https://github.com/snakemake/snakemake-storage-plugin-rucio/commit/611bfaa207bec9e1d97fb30511f8cb9d71d415e4))
+
 ## [0.6.0](https://github.com/snakemake/snakemake-storage-plugin-rucio/compare/v0.5.3...v0.6.0) (2026-07-24)
 
 
