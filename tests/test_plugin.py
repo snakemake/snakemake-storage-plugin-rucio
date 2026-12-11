@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 from argparse import ArgumentParser
@@ -9,6 +10,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from snakemake.io import IOCache
 from snakemake_interface_storage_plugins.registry import StoragePluginRegistry
 from snakemake_interface_storage_plugins.settings import StorageProviderSettingsBase
 from snakemake_interface_storage_plugins.storage_provider import (
@@ -182,6 +184,18 @@ class TestStorageRead(TestStorageRucioBase):
     def get_query_not_existing(self, tmp_path: Path) -> str:  # noqa: ARG002
         """Return a query that is not present in the storage."""
         return f"rucio://{SITE_CONFIG['scope']}/abc.txt"
+
+    def test_inventory_not_existing(self, tmp_path: Path) -> None:
+        """Test that inventory marks a file that does not exist as missing."""
+        obj = self.get_storage_object(
+            tmp_path,
+            query=self.get_query_not_existing(tmp_path),
+        )
+        cache = IOCache(max_wait_time=10)
+        asyncio.run(obj.inventory(cache))
+        assert cache.exists_in_storage[obj.cache_key()] is False
+        assert obj.cache_key() not in cache.mtime
+        assert obj.cache_key() not in cache.size
 
 
 @pytest.mark.skipif(
