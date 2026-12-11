@@ -5,9 +5,11 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import time
 from argparse import ArgumentParser
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 from snakemake.io import IOCache
@@ -24,6 +26,9 @@ from snakemake_storage_plugin_rucio import (
     StorageProvider,
     StorageProviderSettings,
 )
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 
 def _load_site_config() -> dict:
@@ -196,6 +201,27 @@ class TestStorageRead(TestStorageRucioBase):
         assert cache.exists_in_storage[obj.cache_key()] is False
         assert obj.cache_key() not in cache.mtime
         assert obj.cache_key() not in cache.size
+
+    @pytest.mark.usefixtures("non_utc_timezone")
+    def test_inventory_existing(self, tmp_path: Path) -> None:
+        """Test that inventory stores the same information as the object."""
+        obj = self.get_storage_object(tmp_path)
+        cache = IOCache(max_wait_time=10)
+        asyncio.run(obj.inventory(cache))
+        key = obj.cache_key()
+        assert cache.exists_in_storage[key] is True
+        assert cache.size[key] == obj.size()
+        assert cache.mtime[key].storage() == obj.mtime()
+
+
+@pytest.fixture
+def non_utc_timezone(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """Run a test with a local timezone that is not UTC."""
+    monkeypatch.setenv("TZ", "Pacific/Auckland")
+    time.tzset()
+    yield
+    monkeypatch.undo()
+    time.tzset()
 
 
 @pytest.mark.skipif(

@@ -369,7 +369,8 @@ class StorageObject(StorageObjectRead, StorageObjectWrite, StorageObjectGlob):
             key = self.cache_key(f"{self.scope}/{file}")
             if file in metadata:
                 meta = metadata[file]
-                cache.mtime[key] = Mtime(storage=meta["updated_at"].timestamp())
+                updated_at = meta["updated_at"].replace(tzinfo=datetime.UTC)
+                cache.mtime[key] = Mtime(storage=updated_at.timestamp())
                 cache.size[key] = meta["bytes"]
                 cache.exists_in_storage[key] = True
             else:
