@@ -4,7 +4,7 @@ build-backend = "poetry.core.masonry.api"
 
 [project]
 name = "snakemake-storage-plugin-rucio"
-version = "0.5.1"
+version = "0.6.0"
 description = "A Snakemake storage plugin that handles files available through Rucio."
 authors = [
     { name = "Bouwe Andela", email = "b.andela@esciencecenter.nl" },
@@ -70,4 +70,5 @@ ignore = [
 known-first-party = ["snakemake-storage-plugin-rucio"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+addopts = "--doctest-modules"
+testpaths = ["tests", "snakemake_storage_plugin_rucio"]
