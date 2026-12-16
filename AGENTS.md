@@ -3,6 +3,9 @@
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, how to run
 checks and tests, and the commit conventions.
 
+Follow the [AI policy](CONTRIBUTING.md#ai-policy) when helping to prepare issues,
+pull requests, reviews, or comments.
+
 ## Setup
 
 - Install the Python dependencies with `poetry install --extras dev`. Don't

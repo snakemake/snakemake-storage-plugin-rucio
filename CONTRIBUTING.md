@@ -71,3 +71,41 @@ to generate the changelog. Use squash merges to keep the commit history clean.
 
 Merge the pull request opened by the [Release Please](https://github.com/googleapis/release-please)
 [GitHub Action](.github/workflows/release-please.yml).
+
+# AI Policy
+
+We support the use of AI tools to help prepare issues, pull
+requests, reviews, or comments. We expect everyone interacting with
+this repo to follow the below policy whenever they use AI tools.
+
+*AI-generated content in comments, issues, or pull requests must be clearly
+disclosed and contained*, either under a section heading that labels it as
+AI-generated or in a code or quote block.
+AI-generated content must
+be accompanied by human commentary explaining its relevance. For example:
+"Codex produced the following analysis: `<insert codex output here>`, so I
+believe that \<insert human analysis here\>".
+
+*Please do not respond to comments and questions by pasting raw or lightly reviewed
+AI-generated text.* Other users' comments and questions are requests for your
+understanding, reasoning, and judgment. Unreviewed AI output shifts the burden of
+verification onto the other party and can make discussions slower, noisier, or
+misleading.
+
+*For pull requests, please carefully read the code before submitting it for
+review*, especially if AI tools helped write or rewrite it. Make sure the
+implementation is something you understand, that the important ideas are clear,
+and that the code is high quality. AI-generated code can sometimes be overly
+complex, indirect, inconsistent, or include artifacts that obscure the main idea.
+Before submitting, simplify where possible and make sure the core change is easy
+for maintainers to review. If your pull request is not ready for review, please use the
+GitHub draft pull request feature.
+
+All contributions should involve a human who understands and can take
+responsibility for the work produced with AI assistance. *We do not accept
+contributions created by fully autonomous agents*, and we may close pull requests
+that appear to have been generated without meaningful human involvement.
+
+We thank the pytorch developers for their
+[AI policy](https://github.com/pytorch/pytorch/blob/main/AI_POLICY.md), upon
+which this document is largely based.
