@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2](https://github.com/snakemake/snakemake-storage-plugin-rucio/compare/v0.6.1...v0.6.2) (2026-12-16)
+
+
+### Documentation
+
+* add AI policy and link it from the agent instructions ([#26](https://github.com/snakemake/snakemake-storage-plugin-rucio/issues/26)) ([b8694f9](https://github.com/snakemake/snakemake-storage-plugin-rucio/commit/b8694f968ddee69546dff1dc4303349c1b814cb5))
+
 ## [0.6.1](https://github.com/snakemake/snakemake-storage-plugin-rucio/compare/v0.6.0...v0.6.1) (2026-12-11)
 
 
